@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindScape — Discover Your True Self</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0c1a;
+    --bg2: #15112b;
+    --bg3: #1c1736;
+    --card: #1e1a38;
+    --card2: #251f42;
+    --accent: #a78bfa;
+    --accent2: #7c5fdb;
+    --accent3: #c4b5fd;
+    --gold: #fbbf24;
+    --rose: #fb7185;
+    --teal: #34d399;
+    --sky: #60a5fa;
+    --text: #f0edff;
+    --text2: #b8b0d8;
+    --text3: #7b72a8;
+    --border: rgba(167,139,250,0.15);
+    --border2: rgba(167,139,250,0.3);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,95,219,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent3);
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text2);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+  }
+
+  /* ── QUIZ CARDS GRID ── */
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .quiz-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--glow, transparent) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .quiz-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .quiz-card:hover::after { opacity: 1; }
+
+  .quiz-card[data-quiz="trauma"] { --glow: rgba(251,113,133,0.08); }
+  .quiz-card[data-quiz="love"] { --glow: rgba(251,191,36,0.08); }
+  .quiz-card[data-quiz="mbti"] { --glow: rgba(96,165,250,0.08); }
+  .quiz-card[data-quiz="personality"] { --glow: rgba(52,211,153,0.08); }
+  .quiz-card[data-quiz="couple"] { --glow: rgba(167,139,250,0.08); }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .card-icon.rose { background: rgba(251,113,133,0.15); }
+  .card-icon.gold { background: rgba(251,191,36,0.15); }
+  .card-icon.sky { background: rgba(96,165,250,0.15); }
+  .card-icon.teal { background: rgba(52,211,153,0.15); }
+  .card-icon.purple { background: rgba(167,139,250,0.15); }
+
+  .quiz-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .quiz-card p {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .card-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 16px;
+  }
+  .pill.rose { background: rgba(251,113,133,0.15); color: var(--rose); }
+  .pill.gold { background: rgba(251,191,36,0.15); color: var(--gold); }
+  .pill.sky { background: rgba(96,165,250,0.15); color: var(--sky); }
+  .pill.teal { background: rgba(52,211,153,0.15); color: var(--teal); }
+  .pill.purple { background: rgba(167,139,250,0.15); color: var(--accent); }
+
+  /* ── QUIZ SCREEN ── */
+  #quiz-screen {
+    display: none;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .back-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .back-btn:hover { background: var(--card2); color: var(--text); }
+
+  .quiz-title-area h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text);
+  }
+  .quiz-title-area p {
+    font-size: 13px;
+    color: var(--text3);
+    margin-top: 2px;
+  }
+
+  /* Progress */
+  .progress-bar {
+    background: var(--card);
+    border-radius: 4px;
+    height: 4px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  /* Question */
+  .question-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 20px;
+  }
+  .q-counter {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .q-text {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text2);
+    font-size: 15px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .option-btn:hover { background: var(--card2); border-color: var(--border2); color: var(--text); }
+  .option-btn.selected { background: rgba(167,139,250,0.15); border-color: var(--accent); color: var(--accent3); }
+
+  /* Likert scale */
+  .likert {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .likert-btn {
+    flex: 1;
+    min-width: 50px;
+    padding: 12px 6px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .likert-btn:hover { background: var(--card2); border-color: var(--border2); }
+  .likert-btn.selected { background: rgba(167,139,250,0.15); border-color: var(--accent); color: var(--accent3); }
+
+  .likert-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .nav-btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .nav-btn.prev {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .nav-btn.prev:hover { background: var(--card); }
+  .nav-btn.next {
+    background: var(--accent2);
+    border: 1px solid transparent;
+    color: white;
+  }
+  .nav-btn.next:hover { background: var(--accent); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── RESULTS ── */
+  #result-screen {
+    display: none;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    margin-bottom: 20px;
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(167,139,250,0.15);
+    color: var(--accent3);
+    margin-bottom: 16px;
+  }
+  .result-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .result-sub {
+    font-size: 16px;
+    color: var(--text2);
+  }
+
+  .analysis-content {
+    color: var(--text2);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .analysis-content h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 24px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .analysis-content h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .analysis-content p { margin-bottom: 12px; }
+  .analysis-content ul {
+    list-style: none;
+    padding: 0;
+  }
+  .analysis-content ul li {
+    padding: 8px 0 8px 20px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+  .analysis-content ul li:last-child { border-bottom: none; }
+  .analysis-content ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .loading-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text2);
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .retry-btn, .retake-btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    margin-top: 12px;
+  }
+  .retake-btn {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    margin-right: 12px;
+  }
+  .retake-btn:hover { background: var(--card); }
+  .explore-btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--accent2);
+    border: 1px solid transparent;
+    color: white;
+    font-family: 'Inter', sans-serif;
+  }
+  .explore-btn:hover { background: var(--accent); }
+
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .step-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .step-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .step-item h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .step-item p {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text3);
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 20px 40px; }
+    .quiz-grid { grid-template-columns: 1fr; }
+    .question-block { padding: 24px 20px; }
+    .result-card { padding: 24px 20px; }
+    .likert { gap: 5px; }
+    .likert-btn { min-width: 40px; font-size: 12px; padding: 10px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home-screen">
+  <div class="hero">
+    <p class="hero-eyebrow">Psychology · Self-Discovery · Growth</p>
+    <h1>Understand your<br><em>inner world</em></h1>
+    <p class="hero-sub">Five science-backed quizzes to reveal your patterns, strengths, and the path to your fullest self.</p>
+  </div>
+
+  <div class="quiz-grid">
+    <div class="quiz-card" data-quiz="trauma" onclick="startQuiz('trauma')">
+      <div class="card-icon rose">🌿</div>
+      <h3>Childhood Trauma</h3>
+      <p>Explore early experiences that shaped your emotional blueprint and uncover hidden wounds ready to heal.</p>
+      <div class="card-meta">
+        <span>⏱ 10–15 min</span>
+        <span>📋 35 questions</span>
+      </div>
+      <div class="pill rose">Healing Journey</div>
+    </div>
+
+    <div class="quiz-card" data-quiz="love" onclick="startQuiz('love')">
+      <div class="card-icon gold">💛</div>
+      <h3>Love Language</h3>
+      <p>Discover how you give and receive love — and why your relationships feel the way they do.</p>
+      <div class="card-meta">
+        <span>⏱ 8–12 min</span>
+        <span>📋 30 questions</span>
+      </div>
+      <div class="pill gold">Relationships</div>
+    </div>
+
+    <div class="quiz-card" data-quiz="mbti" onclick="startQuiz('mbti')">
+      <div class="card-icon sky">🔷</div>
+      <h3>MBTI Personality Type</h3>
+      <p>Find your Myers-Briggs type across four dimensions and understand your cognitive style deeply.</p>
+      <div class="card-meta">
+        <span>⏱ 12–18 min</span>
+        <span>📋 48 questions</span>
+      </div>
+      <div class="pill sky">Cognition</div>
+    </div>
+
+    <div class="quiz-card" data-quiz="personality" onclick="startQuiz('personality')">
+      <div class="card-icon teal">🌊</div>
+      <h3>Big Five Personality</h3>
+      <p>Measure your personality across the scientifically validated OCEAN model — the gold standard in psychology.</p>
+      <div class="card-meta">
+        <span>⏱ 10–14 min</span>
+        <span>📋 40 questions</span>
+      </div>
+      <div class="pill teal">Psychology</div>
+    </div>
+
+    <div class="quiz-card" data-quiz="couple" onclick="startQuiz('couple')">
+      <div class="card-icon purple">💜</div>
+      <h3>Couple Compatibility</h3>
+      <p>Assess your relationship's dynamics — communication styles, attachment, conflict patterns, and growth potential.</p>
+      <div class="card-meta">
+        <span>⏱ 12–16 min</span>
+        <span>📋 40 questions</span>
+      </div>
+      <div class="pill purple">Partnership</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="quiz-title-area">
+      <h2 id="quiz-screen-title"></h2>
+      <p id="quiz-screen-sub"></p>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <div id="question-container"></div>
+  <div class="nav-row">
+    <button class="nav-btn prev" id="prev-btn" onclick="prevQuestion()">← Back</button>
+    <button class="nav-btn next" id="next-btn" onclick="nextQuestion()">Continue →</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="quiz-title-area">
+      <h2 id="result-quiz-name"></h2>
+      <p>Your personalized analysis</p>
+    </div>
+  </div>
+
+  <div id="result-content"></div>
+
+  <div style="margin-top:28px; display:flex; flex-wrap:wrap; gap:12px;">
+    <button class="retake-btn" onclick="retakeQuiz()">Retake Quiz</button>
+    <button class="explore-btn" onclick="goHome()">Explore Other Quizzes</button>
+  </div>
+</div>
+
+<footer>
+  <p>MindScape · For self-exploration only, not a substitute for professional mental health care.</p>
+</footer>
+
+<script>
+const QUIZZES = {
+  trauma: {
+    title: "Childhood Trauma Assessment",
+    sub: "35 questions · Private & confidential",
+    color: "rose",
+    questions: [
+      { q: "As a child, did you often feel like no one in your home loved you or thought you were important?", type: "likert" },
+      { q: "Did you feel that your family didn't look out for each other, feel close to each other, or support each other?", type: "likert" },
+      { q: "Did you often go without enough to eat, wear dirty clothes, or feel that no one was there to protect you?", type: "likert" },
+      { q: "Did your parents ever hit you so hard that you had marks or were injured?", type: "likert" },
+      { q: "Did you ever feel that a family member touched you in a way that made you uncomfortable?", type: "likert" },
+      { q: "Did you live with anyone who was a problem drinker or alcoholic during childhood?", type: "likert" },
+      { q: "Did a household member ever go to prison?", type: "likert" },
+      { q: "Was a biological parent ever lost to you through divorce, abandonment, or other reason?", type: "likert" },
+      { q: "Did you often feel that adults in your home put you down, humiliated, or insulted you?", type: "likert" },
+      { q: "As a child, did you ever witness physical violence between adults in your home?", type: "likert" },
+      { q: "Did you often feel emotionally disconnected from the people around you as a child?", type: "likert" },
+      { q: "Did you experience significant loss or grief during your childhood?", type: "likert" },
+      { q: "Were your achievements dismissed or belittled by your caregivers?", type: "likert" },
+      { q: "Did you feel pressure to 'grow up fast' and take on adult responsibilities?", type: "likert" },
+      { q: "Were you ever blamed for problems in your family?", type: "likert" },
+      { q: "Did you experience bullying that adults failed to address?", type: "likert" },
+      { q: "Did you often feel like an outsider in your own family?", type: "likert" },
+      { q: "Did your caregivers struggle with depression or mental illness?", type: "likert" },
+      { q: "Were boundaries around privacy frequently violated in your home?", type: "likert" },
+      { q: "Did you feel unsafe expressing emotions or needs as a child?", type: "likert" },
+      { q: "Were there periods of significant financial instability that affected your sense of security?", type: "likert" },
+      { q: "Did you feel you had to walk on eggshells around a parent or caregiver?", type: "likert" },
+      { q: "Were you expected to manage your caregiver's emotional needs?", type: "likert" },
+      { q: "Did you feel ashamed of your family or home life compared to peers?", type: "likert" },
+      { q: "Were apologies rare or absent when adults hurt or wronged you?", type: "likert" },
+      { q: "Today, do you struggle with trusting others deeply?", type: "likert" },
+      { q: "Do you find yourself triggered by situations that remind you of childhood experiences?", type: "likert" },
+      { q: "Do you sometimes feel emotionally numb or disconnected from your own feelings?", type: "likert" },
+      { q: "Do you have difficulty setting boundaries with others?", type: "likert" },
+      { q: "Do you find yourself replaying or ruminating on past painful events?", type: "likert" },
+      { q: "Do you struggle with self-worth or believing you deserve good things?", type: "likert" },
+      { q: "Do you find it hard to ask for help even when you need it?", type: "likert" },
+      { q: "Do you tend to minimize or dismiss your own pain compared to others'?", type: "likert" },
+      { q: "Do you notice physical reactions (tension, anxiety) when stressed emotionally?", type: "likert" },
+      { q: "Do you feel that your past experiences still significantly affect how you relate to people today?", type: "likert" }
+    ]
+  },
+  love: {
+    title: "Love Language Discovery",
+    sub: "30 questions · Understand how you give & receive love",
+    color: "gold",
+    questions: [
+      { q: "I feel most loved when my partner says 'I love you' and gives me genuine compliments.", type: "likert5" },
+      { q: "I feel most loved when my partner helps me with tasks without me asking.", type: "likert5" },
+      { q: "I feel most loved when we have uninterrupted, dedicated time together.", type: "likert5" },
+      { q: "I feel most loved when my partner surprises me with a thoughtful gift.", type: "likert5" },
+      { q: "I feel most loved when my partner holds my hand or gives me a spontaneous hug.", type: "likert5" },
+      { q: "Hearing 'you look amazing today' from my partner matters more than I usually admit.", type: "likert5" },
+      { q: "When my partner does the dishes or runs an errand for me, I feel genuinely cared for.", type: "likert5" },
+      { q: "Canceled plans with my partner feel like a personal rejection, even if the reason is valid.", type: "likert5" },
+      { q: "A small, meaningful gift (even inexpensive) can brighten my whole day.", type: "likert5" },
+      { q: "Physical closeness — sitting near, touching — makes me feel secure and connected.", type: "likert5" },
+      { q: "I feel hurt when my partner doesn't acknowledge my efforts verbally.", type: "likert5" },
+      { q: "When someone steps in to help me without being asked, I feel genuinely supported.", type: "likert5" },
+      { q: "Quality time with a loved one (no phones, full attention) is one of my top needs.", type: "likert5" },
+      { q: "I keep sentimental objects because they remind me how much someone cares.", type: "likert5" },
+      { q: "A long hug at the end of a hard day communicates love better than words.", type: "likert5" },
+      { q: "Encouragement and verbal appreciation motivate me more than other forms of recognition.", type: "likert5" },
+      { q: "I express love by doing things that make my partner's life easier.", type: "likert5" },
+      { q: "I express love by creating shared experiences and memories together.", type: "likert5" },
+      { q: "I express love through giving thoughtful, personalized gifts.", type: "likert5" },
+      { q: "I express love through physical affection — touch, closeness, and warmth.", type: "likert5" },
+      { q: "Criticism feels especially painful to me, even when it's well-intended.", type: "likert5" },
+      { q: "I notice and appreciate when someone goes out of their way to help me practically.", type: "likert5" },
+      { q: "When I'm with someone I care about, distraction (phones, TV) bothers me more than usual.", type: "likert5" },
+      { q: "Receiving a gift that clearly took thought means more to me than its monetary value.", type: "likert5" },
+      { q: "I feel disconnected from a partner when we go too long without physical contact.", type: "likert5" },
+      { q: "I write notes or express appreciation verbally because words feel important to me.", type: "likert5" },
+      { q: "I show care by taking on someone's responsibilities when they're overwhelmed.", type: "likert5" },
+      { q: "My favorite memories tend to involve just 'being together' rather than doing something specific.", type: "likert5" },
+      { q: "Gift-giving occasions feel significant and I put real thought into what I choose.", type: "likert5" },
+      { q: "Physical warmth (a pat on the back, a squeeze on the arm) is how I naturally connect.", type: "likert5" }
+    ]
+  },
+  mbti: {
+    title: "MBTI Personality Type",
+    sub: "48 questions · Discover your four-letter type",
+    color: "sky",
+    questions: [
+      // E/I dimension
+      { q: "After a full social event, I feel recharged and want to keep connecting.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I prefer to think things through alone before discussing them with others.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I tend to speak first and think later in conversations.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I find deep one-on-one conversations more satisfying than group socializing.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I naturally take on the role of connector and conversation-starter in groups.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I need significant alone time to feel like myself again after being social.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I have a wide circle of acquaintances rather than a small group of close friends.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I often rehearse what I'll say before speaking in important situations.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm energized by external activity — the more going on, the better.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I prefer a quiet evening in over a busy social gathering, most of the time.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm more comfortable with abstract possibilities and future scenarios than present details.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I trust hands-on experience and facts over theories and speculation.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I often connect dots and find patterns between seemingly unrelated ideas.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I prefer step-by-step instructions rather than open-ended, conceptual guidance.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm drawn to the 'big picture' and can lose interest in routine details.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I notice specifics that others miss — practical, sensory details in the moment.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I enjoy exploring 'what if' scenarios, even with no practical purpose.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'd rather follow a proven, established method than invent a new one.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm drawn to metaphors, analogies, and symbolic thinking.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I trust what I can verify with my own senses more than what's theoretical.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      // T/F dimension
+      { q: "When making decisions, logic and objective analysis matter more than emotions.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I make sure everyone feels included and heard before moving forward with a group decision.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I can deliver hard truths without much concern for how they're received.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I often sense how others feel in a room, even if nothing is said.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "Fairness and consistency matter more to me than adjusting rules to feelings.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I feel uncomfortable when conflict arises and naturally try to smooth things over.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I evaluate arguments on their merit rather than who is presenting them.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I find myself considering everyone's wellbeing even in impersonal decisions.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm comfortable playing devil's advocate even when it creates tension.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "Values and human impact are usually the first things I weigh in any decision.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      // J/P dimension
+      { q: "I like to have plans settled well in advance — spontaneity makes me anxious.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I prefer to keep options open rather than commit to one course of action too early.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I feel satisfaction after checking off a completed to-do list.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I often start a new project before finishing the current one.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm on time (or early) reliably — being late feels disrespectful to me.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I adapt well to last-minute changes without feeling derailed.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "My workspace, schedule, and systems are usually well-organized.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I work best under the energy of a deadline rather than creating my own structure.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "Once I make a decision, I feel relief — uncertainty is draining for me.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I often resist closing off options because something better might come along.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      // Extra questions
+      { q: "When stressed, I seek out people and activity rather than retreat.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm more interested in how things work in theory than in day-to-day practice.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm more skeptical of feelings as decision-making tools than of data.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "Having a clear structure and agenda makes me feel safe and focused.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'm energized by meeting new people and making new connections quickly.", type: "mbti_ei", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I read into subtext and meaning — what's not said matters as much as what is.", type: "mbti_sn", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I can set aside personal feelings to make the objectively best decision.", type: "mbti_tf", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] },
+      { q: "I'd rather explore multiple angles than commit to one direction prematurely.", type: "mbti_jp", a: ["Strongly agree", "Agree", "Neutral", "Disagree", "Strongly disagree"] }
+    ]
+  },
+  personality: {
+    title: "Big Five Personality (OCEAN)",
+    sub: "40 questions · The gold standard personality model",
+    color: "teal",
+    questions: [
+      // Openness
+      { q: "I have a vivid imagination and love exploring abstract ideas.", type: "ocean_o" },
+      { q: "I'm deeply moved by art, music, and beautiful things.", type: "ocean_o" },
+      { q: "I enjoy visiting new places and experiencing different cultures.", type: "ocean_o" },
+      { q: "I'm curious about many different things — my interests span many areas.", type: "ocean_o" },
+      { q: "I prefer familiar routines over new, unpredictable experiences. (R)", type: "ocean_o", reverse: true },
+      { q: "I find philosophical or theoretical discussions exciting.", type: "ocean_o" },
+      { q: "I prefer straightforward, practical people over those with unusual ideas. (R)", type: "ocean_o", reverse: true },
+      { q: "I love creative expression — writing, visual art, music, or other forms.", type: "ocean_o" },
+      // Conscientiousness
+      { q: "I complete tasks thoroughly and don't cut corners.", type: "ocean_c" },
+      { q: "I stick to a schedule and follow through on commitments reliably.", type: "ocean_c" },
+      { q: "I sometimes leave tasks unfinished and move on to new things. (R)", type: "ocean_c", reverse: true },
+      { q: "I'm organized — my work, home, or schedule reflect deliberate planning.", type: "ocean_c" },
+      { q: "I set clear goals and work steadily toward them.", type: "ocean_c" },
+      { q: "I tend to procrastinate, especially on difficult tasks. (R)", type: "ocean_c", reverse: true },
+      { q: "I'm careful and deliberate before taking action.", type: "ocean_c" },
+      { q: "I hold myself to high standards and feel disappointed when I fall short.", type: "ocean_c" },
+      // Extraversion
+      { q: "I feel at ease in social situations and enjoy being around people.", type: "ocean_e" },
+      { q: "I'm talkative and love starting conversations.", type: "ocean_e" },
+      { q: "I tend to take charge in group settings naturally.", type: "ocean_e" },
+      { q: "I'm quiet and reserved around people I don't know well. (R)", type: "ocean_e", reverse: true },
+      { q: "I draw energy from being with others and feel flat when alone too long.", type: "ocean_e" },
+      { q: "I'm assertive and willing to voice my opinions even in groups.", type: "ocean_e" },
+      { q: "I prefer spending time alone or one-on-one over large gatherings. (R)", type: "ocean_e", reverse: true },
+      { q: "I find it easy to make new friends and feel comfortable at social events.", type: "ocean_e" },
+      // Agreeableness
+      { q: "I genuinely care about others' wellbeing and go out of my way to help.", type: "ocean_a" },
+      { q: "I avoid arguments and look for compromise rather than winning.", type: "ocean_a" },
+      { q: "I tend to give people the benefit of the doubt, even strangers.", type: "ocean_a" },
+      { q: "I can be blunt and sometimes come across as uncaring. (R)", type: "ocean_a", reverse: true },
+      { q: "I feel empathy strongly — others' pain genuinely affects me.", type: "ocean_a" },
+      { q: "I tend to be modest rather than boastful about my accomplishments.", type: "ocean_a" },
+      { q: "I sometimes manipulate people to get what I need. (R)", type: "ocean_a", reverse: true },
+      { q: "I make others feel welcome and included.", type: "ocean_a" },
+      // Neuroticism
+      { q: "I experience frequent mood swings that are hard to control.", type: "ocean_n" },
+      { q: "I often feel anxious, worried, or on edge without a clear reason.", type: "ocean_n" },
+      { q: "I remain calm under pressure and rarely feel overwhelmed. (R)", type: "ocean_n", reverse: true },
+      { q: "Negative emotions — shame, guilt, sadness — linger longer for me than for most.", type: "ocean_n" },
+      { q: "I get irritated or frustrated easily in response to minor setbacks.", type: "ocean_n" },
+      { q: "I'm generally emotionally stable and resilient. (R)", type: "ocean_n", reverse: true },
+      { q: "I find it hard to bounce back after criticism or failure.", type: "ocean_n" },
+      { q: "I sometimes feel overwhelmed by everyday stress.", type: "ocean_n" }
+    ]
+  },
+  couple: {
+    title: "Couple Compatibility",
+    sub: "40 questions · Explore your relationship dynamics",
+    color: "purple",
+    questions: [
+      { q: "We resolve conflicts without resorting to insults, stonewalling, or contempt.", type: "likert5" },
+      { q: "I feel truly understood by my partner — not just heard, but genuinely seen.", type: "likert5" },
+      { q: "We maintain physical and emotional intimacy consistently over time.", type: "likert5" },
+      { q: "We share core values around things that matter most (family, money, lifestyle).", type: "likert5" },
+      { q: "We support each other's individual goals, even when they require sacrifice.", type: "likert5" },
+      { q: "I trust my partner completely — there's no underlying doubt or suspicion.", type: "likert5" },
+      { q: "We laugh together often and share a similar sense of humor.", type: "likert5" },
+      { q: "We communicate clearly without needing the other to 'read minds.'", type: "likert5" },
+      { q: "I feel free to be fully myself — flaws included — with my partner.", type: "likert5" },
+      { q: "We handle stress as a team rather than letting it divide us.", type: "likert5" },
+      { q: "Our differences complement each other more than they create friction.", type: "likert5" },
+      { q: "We have healthy sexual and physical connection that meets both our needs.", type: "likert5" },
+      { q: "We express appreciation and gratitude toward each other regularly.", type: "likert5" },
+      { q: "My partner respects my need for independence and personal space.", type: "likert5" },
+      { q: "We have a shared vision for the future that excites both of us.", type: "likert5" },
+      { q: "When I'm upset, my partner's first response is empathy rather than defensiveness.", type: "likert5" },
+      { q: "We've successfully navigated at least one major life challenge together.", type: "likert5" },
+      { q: "I feel emotionally safe to share fears, insecurities, or vulnerabilities.", type: "likert5" },
+      { q: "We have similar approaches to parenting, or agree on major family decisions.", type: "likert5" },
+      { q: "Financial decisions and spending habits don't cause significant tension.", type: "likert5" },
+      { q: "My partner acknowledges mistakes and takes responsibility without heavy blame.", type: "likert5" },
+      { q: "We maintain friendship — we genuinely like each other, not just love each other.", type: "likert5" },
+      { q: "There's a sense of equity — we both give and receive in the relationship.", type: "likert5" },
+      { q: "We discuss difficult topics (health, mortality, fear) openly rather than avoiding them.", type: "likert5" },
+      { q: "My partner's family and friends add value to our relationship rather than creating strain.", type: "likert5" },
+      { q: "We make decisions collaboratively rather than one person dominating.", type: "likert5" },
+      { q: "I still feel attraction and desire toward my partner.", type: "likert5" },
+      { q: "We manage to carve out quality time together despite busy schedules.", type: "likert5" },
+      { q: "I feel my partner is genuinely invested in my growth and happiness.", type: "likert5" },
+      { q: "After difficult periods, we tend to come back stronger rather than more distant.", type: "likert5" },
+      { q: "We have compatible lifestyle habits (sleep, social life, cleanliness, pace of life).", type: "likert5" },
+      { q: "I can name three things I deeply admire about my partner right now.", type: "likert5" },
+      { q: "We rarely revisit the same argument — we resolve rather than just suppress.", type: "likert5" },
+      { q: "My partner notices and acknowledges my emotional state without being prompted.", type: "likert5" },
+      { q: "Our relationship feels like a safe base from which I can take risks in life.", type: "likert5" },
+      { q: "We have consistent physical affection beyond just sexual intimacy.", type: "likert5" },
+      { q: "We've had honest conversations about our relationship's weak points and worked on them.", type: "likert5" },
+      { q: "There's more positive interaction between us than negative on most days.", type: "likert5" },
+      { q: "My partner is someone I would choose again if I could go back to the beginning.", type: "likert5" },
+      { q: "Overall, our relationship helps me become a better version of myself.", type: "likert5" }
+    ]
+  }
+};
+
+let currentQuiz = null;
+let currentQ = 0;
+let answers = [];
+
+function goHome() {
+  document.getElementById('home-screen').style.display = '';
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+}
+
+function startQuiz(key) {
+  currentQuiz = key;
+  currentQ = 0;
+  answers = new Array(QUIZZES[key].questions.length).fill(null);
+  document.getElementById('home-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  document.getElementById('quiz-screen-title').textContent = QUIZZES[key].title;
+  document.getElementById('quiz-screen-sub').textContent = QUIZZES[key].sub;
+  renderQuestion();
+}
+
+function retakeQuiz() {
+  startQuiz(currentQuiz);
+}
+
+function renderQuestion() {
+  const quiz = QUIZZES[currentQuiz];
+  const q = quiz.questions[currentQ];
+  const total = quiz.questions.length;
+  const pct = (currentQ / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('prev-btn').disabled = currentQ === 0;
+  document.getElementById('next-btn').textContent = currentQ === total - 1 ? 'See Results ✨' : 'Continue →';
+
+  const likert5Labels = ['Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'];
+  const likert3Labels = ['Never', 'Sometimes', 'Often'];
+  const mbtiLabels = ['Strongly Agree', 'Agree', 'Neutral', 'Disagree', 'Strongly Disagree'];
+
+  let inner = '';
+  inner += `<div class="q-counter">Question ${currentQ + 1} of ${total}</div>`;
+  inner += `<div class="q-text">${q.q}</div>`;
+
+  const saved = answers[currentQ];
+
+  if (q.type === 'likert') {
+    inner += `<div class="likert">`;
+    const vals = [1,2,3,4,5];
+    for (let i = 0; i < 3; i++) {
+      const sel = saved === i+1 ? 'selected' : '';
+      inner += `<button class="likert-btn ${sel}" onclick="selectAnswer(${i+1})">${likert3Labels[i]}</button>`;
+    }
+    inner += `</div>`;
+    inner += `<div class="likert-labels"><span>Never</span><span>Always</span></div>`;
+  } else if (q.type === 'likert5') {
+    inner += `<div class="likert">`;
+    for (let i = 0; i < 5; i++) {
+      const sel = saved === i+1 ? 'selected' : '';
+      inner += `<button class="likert-btn ${sel}" onclick="selectAnswer(${i+1})">${i+1}</button>`;
+    }
+    inner += `</div>`;
+    inner += `<div class="likert-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>`;
+  } else if (q.type && q.type.startsWith('mbti_')) {
+    inner += `<div class="options">`;
+    const labels = mbtiLabels;
+    for (let i = 0; i < 5; i++) {
+      const sel = saved === i+1 ? 'selected' : '';
+      inner += `<button class="option-btn ${sel}" onclick="selectAnswer(${i+1})">${labels[i]}</button>`;
+    }
+    inner += `</div>`;
+  } else if (q.type && q.type.startsWith('ocean_')) {
+    inner += `<div class="likert">`;
+    for (let i = 0; i < 5; i++) {
+      const sel = saved === i+1 ? 'selected' : '';
+      inner += `<button class="likert-btn ${sel}" onclick="selectAnswer(${i+1})">${i+1}</button>`;
+    }
+    inner += `</div>`;
+    inner += `<div class="likert-labels"><span>Strongly Disagree</span><span>Strongly Agree</span></div>`;
+  }
+
+  document.getElementById('question-container').innerHTML = `
+    <div class="question-block">${inner}</div>
+  `;
+}
+
+function selectAnswer(val) {
+  answers[currentQ] = val;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) {
+    const block = document.getElementById('question-container');
+    block.style.boxShadow = '0 0 0 2px rgba(251,113,133,0.5)';
+    block.style.borderRadius = '16px';
+    setTimeout(() => block.style.boxShadow = '', 600);
+    return;
+  }
+  const quiz = QUIZZES[currentQuiz];
+  if (currentQ < quiz.questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+async function showResults() {
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'block';
+  document.getElementById('result-quiz-name').textContent = QUIZZES[currentQuiz].title;
+
+  document.getElementById('result-content').innerHTML = `
+    <div class="result-card loading-state">
+      <div class="spinner"></div>
+      <p style="font-size:16px; color:var(--text)">Analyzing your responses...</p>
+      <p style="font-size:13px; color:var(--text3); margin-top:8px">Creating your personalized insights</p>
+    </div>
+  `;
+
+  const summary = buildSummary();
+  const prompt = buildPrompt(summary);
+
+  try {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1800,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    const text = data.content.map(b => b.text || '').join('');
+    renderResult(text, summary);
+  } catch(e) {
+    document.getElementById('result-content').innerHTML = `
+      <div class="result-card">
+        <p style="color:var(--rose)">Unable to reach the analysis engine. Please check your connection and try again.</p>
+        <button class="retake-btn" onclick="showResults()" style="margin-top:16px">Retry Analysis</button>
+      </div>
+    `;
+  }
+}
+
+function buildSummary() {
+  const key = currentQuiz;
+  const quiz = QUIZZES[key];
+  const qs = quiz.questions;
+
+  if (key === 'trauma') {
+    const total = answers.reduce((s, v) => s + (v || 1), 0);
+    const max = qs.length * 3;
+    const pct = Math.round((total / max) * 100);
+    return { pct, total, max, answers: answers.map((v,i) => ({ q: qs[i].q, score: v })) };
+  }
+  if (key === 'love') {
+    const dims = { words: [0,5,10,15,20,25], acts: [1,6,11,16,21,26], time: [2,7,12,17,22,27], gifts: [3,8,13,18,23,28], touch: [4,9,14,19,24,29] };
+    const scores = {};
+    for (const [dim, idxs] of Object.entries(dims)) {
+      scores[dim] = idxs.reduce((s, i) => s + (answers[i] || 1), 0);
+    }
+    return scores;
+  }
+  if (key === 'mbti') {
+    const dims = { ei: [], sn: [], tf: [], jp: [] };
+    qs.forEach((q, i) => {
+      const dim = q.type.split('_')[1];
+      dims[dim].push({ i, v: answers[i] || 3 });
+    });
+    const calc = (arr, first) => {
+      const sum = arr.reduce((s, x) => {
+        return s + (first ? x.v : (6 - x.v));
+      }, 0);
+      return sum / arr.length;
+    };
+    // Lower score (agree) = first letter; higher = second
+    const e_score = dims.ei.reduce((s,x) => s + x.v, 0) / dims.ei.length;
+    const s_score = dims.sn.reduce((s,x) => s + x.v, 0) / dims.sn.length;
+    const t_score = dims.tf.reduce((s,x) => s + x.v, 0) / dims.tf.length;
+    const j_score = dims.jp.reduce((s,x) => s + x.v, 0) / dims.jp.length;
+    const type = (e_score < 3 ? 'E' : 'I') + (s_score > 3 ? 'S' : 'N') + (t_score < 3 ? 'T' : 'F') + (j_score < 3 ? 'J' : 'P');
+    return { type, e_score: Math.round(e_score*10)/10, s_score: Math.round(s_score*10)/10, t_score: Math.round(t_score*10)/10, j_score: Math.round(j_score*10)/10 };
+  }
+  if (key === 'personality') {
+    const traits = { o: [], c: [], e: [], a: [], n: [] };
+    qs.forEach((q, i) => {
+      const trait = q.type.split('_')[1];
+      const raw = answers[i] || 3;
+      traits[trait].push(q.reverse ? (6 - raw) : raw);
+    });
+    const scores = {};
+    for (const [t, vals] of Object.entries(traits)) {
+      scores[t] = Math.round((vals.reduce((s,v) => s+v, 0) / vals.length / 5) * 100);
+    }
+    return scores;
+  }
+  if (key === 'couple') {
+    const total = answers.reduce((s, v) => s + (v || 1), 0);
+    const max = qs.length * 5;
+    const pct = Math.round((total / max) * 100);
+    const zones = [
+      [0, 40, 'Needs Attention'],
+      [40, 60, 'Growing'],
+      [60, 75, 'Solid Foundation'],
+      [75, 88, 'Strong Connection'],
+      [88, 101, 'Thriving Partnership']
+    ];
+    const zone = zones.find(z => pct >= z[0] && pct < z[1]);
+    return { pct, zone: zone ? zone[2] : 'Solid Foundation', total, max };
+  }
+  return {};
+}
+
+function buildPrompt(summary) {
+  const key = currentQuiz;
+  const baseInstruction = `You are a compassionate, expert psychologist writing a personalized assessment. Write warm, specific, and actionable content. Use HTML formatting with <h3> for section headers and <p> for paragraphs. No markdown. Be specific to the scores given. Always include: 1) A clear result headline (in <h3> with an emoji), 2) Core traits description, 3) How this affects relationships & daily life, 4) Strengths to leverage, 5) Growth edges (blind spots), 6) A "Maximize Your Potential" section with 5-7 concrete, numbered action steps. Keep total response under 900 words but make it feel personal and rich.`;
+
+  if (key === 'trauma') {
+    const { pct } = summary;
+    const level = pct < 35 ? 'minimal' : pct < 55 ? 'moderate' : pct < 75 ? 'significant' : 'high';
+    return `${baseInstruction}\n\nChildhood Trauma Assessment result: The person scored ${pct}% (${level} level of early adversity indicators). Write a compassionate, non-pathologizing analysis that validates their experience, names trauma responses without stigma, explains how early experiences shape adult patterns, and offers a healing-centered path forward. Be deeply human and encouraging. Never imply they are broken. Frame everything through a growth and resilience lens.`;
+  }
+  if (key === 'love') {
+    const names = { words: 'Words of Affirmation', acts: 'Acts of Service', time: 'Quality Time', gifts: 'Gift Giving', touch: 'Physical Touch' };
+    const sorted = Object.entries(summary).sort((a,b) => b[1]-a[1]);
+    const primary = names[sorted[0][0]];
+    const secondary = names[sorted[1][0]];
+    return `${baseInstruction}\n\nLove Language results: Primary = ${primary} (score: ${sorted[0][1]}/30), Secondary = ${secondary} (score: ${sorted[1][1]}/30). Write an analysis explaining what this person deeply needs to feel loved, how they naturally express love, common misunderstandings this creates in relationships, and specific advice for communicating their needs to partners.`;
+  }
+  if (key === 'mbti') {
+    const { type } = summary;
+    return `${baseInstruction}\n\nMBTI result: ${type}. Write a rich, nuanced analysis of this personality type. Include cognitive strengths, natural blind spots, ideal environments (work, relationships, creative), famous examples of this type, and a detailed growth roadmap. Make the person feel genuinely seen and understood.`;
+  }
+  if (key === 'personality') {
+    const { o, c, e, a, n } = summary;
+    return `${baseInstruction}\n\nBig Five OCEAN scores — Openness: ${o}%, Conscientiousness: ${c}%, Extraversion: ${e}%, Agreeableness: ${a}%, Neuroticism: ${n}%. Write a nuanced Big Five analysis naming their dominant trait profile combination (e.g. "The Conscientious Visionary"), what this combination produces in behavior and relationships, specific career environments that suit this profile, and a step-by-step growth plan targeting the lowest-scoring traits.`;
+  }
+  if (key === 'couple') {
+    const { pct, zone } = summary;
+    return `${baseInstruction}\n\nCouple Compatibility result: ${pct}% — Zone: "${zone}". Write a relationship analysis that honestly reflects the score level, identifies likely strengths and likely friction points based on this score, offers communication and intimacy strategies specific to where this couple is, and includes a "Relationship Upgrade Plan" with 6 concrete steps to elevate the partnership to the next level. Be warm and never shaming.`;
+  }
+  return baseInstruction;
+}
+
+function renderResult(text, summary) {
+  const key = currentQuiz;
+  let headline = '';
+  let badge = '';
+
+  if (key === 'trauma') {
+    const pct = summary.pct;
+    if (pct < 35) { headline = 'Resilient Foundation'; badge = 'Low ACE Score'; }
+    else if (pct < 55) { headline = 'Healing in Progress'; badge = 'Moderate ACE Score'; }
+    else if (pct < 75) { headline = 'Significant Early Experiences'; badge = 'Elevated ACE Score'; }
+    else { headline = 'Deep Resilience Ahead'; badge = 'High ACE Score'; }
+  } else if (key === 'love') {
+    const names = { words: 'Words of Affirmation', acts: 'Acts of Service', time: 'Quality Time', gifts: 'Gift Giving', touch: 'Physical Touch' };
+    const sorted = Object.entries(summary).sort((a,b) => b[1]-a[1]);
+    headline = names[sorted[0][0]];
+    badge = 'Your Primary Love Language';
+  } else if (key === 'mbti') {
+    headline = summary.type;
+    badge = 'Your MBTI Type';
+  } else if (key === 'personality') {
+    const labels = {o:'Openness',c:'Conscientiousness',e:'Extraversion',a:'Agreeableness',n:'Neuroticism'};
+    const top = Object.entries(summary).sort((a,b)=>b[1]-a[1])[0];
+    headline = `High ${labels[top[0]]}`;
+    badge = 'Your Dominant Trait';
+  } else if (key === 'couple') {
+    headline = summary.zone;
+    badge = `${summary.pct}% Compatibility Score`;
+  }
+
+  document.getElementById('result-content').innerHTML = `
+    <div class="result-card">
+      <div class="result-header">
+        <div class="result-badge">${badge}</div>
+        <div class="result-title">${headline}</div>
+      </div>
+      <div class="analysis-content">${text}</div>
+    </div>
+  `;
+}
+</script>
+</body>
+</html>
